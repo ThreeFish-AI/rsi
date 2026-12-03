@@ -13,7 +13,7 @@ privacy_lexicon: 声音样本生物特征纪律——样本路径与音频绝不
 sediment: "规格修改走 references/ 与 SKILL.md（按需加载表等量压缩守 8000 字预算）；CHANGELOG [Unreleased] 登记；ledger 条目回填 PR 与 commit 链接；复发不新开编号，原条目追加带日期复盘点"
 branch_style: ThreeFish-AI/rsi-NNN-<topic>
 commit_convention: "feat(rsi): 中文描述（I-0NN）;"
-pr_convention: 标题中文 conventional、单条或攒批编号都入标题；描述含 G0–G4 核验回执表（统一协议 §5 格式）；触碰不变量逐项点名；base=main
+pr_convention: "标题中文 conventional、单条或攒批编号都入标题；描述含 G0–G4 核验回执表（统一协议 §5 格式）；触碰不变量逐项点名；base=main；CHANGELOG 体例参数式样：分类 bullet 归位（[Unreleased] 下 ### Added/Changed/Fixed，破坏性变更另立 ### Breaking 节）、条目单物理行、粗体标题后括注「（I-NNN，PR [#N]（本仓 PR 链接））」、本仓 PR 链接全条只出现一次（PR 号回填只填标题括注一处，句尾不再追加「[PR #N]（链接）」；他仓 PR 写全 URL、不计入本仓链接计数）、句尾以「背景见 [台账]（指向 docs/.agents/issue.md）。」收尾"
 invariants: "不变量清单（RSI.md 第九节，清单本体留仓内：阶段编号对齐、narration.md 唯一 SSOT、frozen Remotion skeleton、复制不共享边界、SKILL.md 路由壳纪律、建模手册有界等）；部分条目自带执法测试标记（上游清单内注）"
 machine_checks: "uv run --no-project --with pytest --with numpy --with pillow --with mutagen --with soundfile python -m pytest tests -q"
 legacy_exemption_keys: []
