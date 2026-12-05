@@ -8,6 +8,10 @@
 
 此前 4 个注册仓（preening-substrate、guided-learn、review-once、vibe-video）各自实现了 RSI 机制：`preening-substrate` 与 `guided-learn` 的 rsi-hook 协议是孪生拷贝（机制改进需逐仓修改的 Split-Brain），`review-once` 的 ledger 无运行时 Hook（沉淀全靠人工显式驱动），且每次沉淀后需人工切到目标仓上下文反复 Review-Fix。本仓库把**机制**收归一处（协议、门禁、三份子代理底稿、各仓适配档案），把**仓内事实**留在各仓（不变量清单、ledger、特殊通道），并以 Context-Reviewer 回路把 PR 后的第一轮上下文审阅自动化。
 
+## 预算与效益
+
+单条目墙钟 10 min 硬上界、会话批次 ≤3 条 / ≤20M Token。Token 用来买时间：派发前预置隔离 clone、盲评实例全并行、读面白名单（子代理按锚点回读、不通读协议）。派发前的 G−1 值得做闸（严重度 / 命中频次 / 证据强度 / 预计节省 / 修复成本 / 可证伪性）把低价值条目拦在 `captured` 待议，低风险条目走 A 即办道省掉盲评与 Verifier 子代理。唯一定义处：[protocol §4「运行预算与分道」](references/protocol.md#4-派发与编排)。
+
 ## 仓库结构
 
 | 路径 | 职责 |
