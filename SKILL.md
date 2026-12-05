@@ -28,9 +28,13 @@ RSI = 经人工评审闸门的**跨会话**规约迭代：改进落在上游注�
 
 `adoption: pending` 的仓库仍按其仓内既有 RSI 流程运行，本 skill 拒绝接管并提示走仓内协议；仓内协议已整替为指针 stub 的（切换 PR 已合并、flip 未落）不退回仓内——直接按 [references/protocol.md](references/protocol.md) 派发，防环形指引。本仓适配档案入 main 与切换 PR 合并两者较晚者起算，当次会话内（至迟 24 h）由切换 PR 作者提 flip PR 置 live，SSOT 原子翻转。
 
+## 预算与分道（一句话版）
+
+单条目自 Steward 派发至 PR 创建墙钟 **≤10 min 硬上界**，会话批次 ≤3 条、≤20M Token；派发前先过 **G−1 值得做闸**（六维评分 ≥6 且严重度 ≥1，否则留 `captured` 待议）；低风险条目走 **A 即办道**（1 个 Steward + 主 Agent 机械门禁，0 盲评 0 Verifier 子代理），其余走 **B 标准道**；到点未完成的门禁记「未跑（预算耗尽）」、不自动重试。参数与评分表唯一定义处：[protocol §4「运行预算与分道」](references/protocol.md#4-派发与编排)。
+
 ## 最小流程
 
-捕获入账 → 当前任务先交付（用户点名或阻断性缺陷走 §4 快速通道除外）→ 派发 **Steward**（隔离 clone · G0 去重 · 复现 · 规约溯源 · 最小改动 · noreply 提交，[底稿](references/steward.md)）→ 派发 **Verifier**（只读核验 G1–G4a，[底稿](references/verifier.md)）→ RSI 改进报告**每批一次确认**（话术含 PR 后自动审阅授权）→ 推送分支建 PR → 派发 **Context-Reviewer**（八镜头上下文审阅 · 修复白名单内小修 · PR 页摘要回执，[底稿](references/context-reviewer.md)）→ 回报 PR 链接与摘要 → **人工决策合并**（箭头为叙述顺序，可并行环节见协议 [§4](references/protocol.md#4-派发与编排)「并行编排」；合并前机器审阅面＝门禁回执＋Context-Reviewer 回执，额外复审的定位见协议 [§8](references/protocol.md#8-context-reviewer-挂载)「合并前复审定位」）。
+捕获入账 → 当前任务先交付（用户点名或阻断性缺陷走 §4 快速通道除外）→ **G−1 值得做闸** → 分道（A 道：Steward + 主 Agent 机械门禁与速查，后续箭头省略；B 道照下）→ 派发 **Steward**（隔离 clone · G0 去重 · 复现 · 规约溯源 · 最小改动 · noreply 提交，[底稿](references/steward.md)）→ 派发 **Verifier**（只读核验 G1–G4a，[底稿](references/verifier.md)）→ RSI 改进报告**每批一次确认**（话术含 PR 后自动审阅授权）→ 推送分支建 PR → 派发 **Context-Reviewer**（八镜头上下文审阅 · 修复白名单内小修 · PR 页摘要回执，[底稿](references/context-reviewer.md)）→ 回报 PR 链接与摘要 → **人工决策合并**（箭头为叙述顺序，可并行环节见协议 [§4](references/protocol.md#4-派发与编排)「并行编排」；合并前机器审阅面＝门禁回执＋Context-Reviewer 回执，额外复审的定位见协议 [§8](references/protocol.md#8-context-reviewer-挂载)「合并前复审定位」）。
 
 用户点名本 skill 而该仓 backlog 无未结条目，或用户明确要求回顾当前会话时走**回顾模式**：按协议 §2 触发白名单逐项过当前会话证据，零候选输出零条目回执（条件 / 做法 / 坑位与回执形态定义见 [protocol §3](references/protocol.md#3-旁路捕获)），不派发子代理；有候选照常捕获入账、回到上行主流程。
 

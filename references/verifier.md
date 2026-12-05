@@ -11,11 +11,12 @@
 - 适配档案绝对路径（主 Agent 供值；文件命名见 [protocol.md](protocol.md) 首注——key 以 `.md` 结尾不重复追加后缀）（第一步通读）；
 - T2/T3 另附 G2 盲判结论（如有）；G1(b)① 人工裁决结论（仅当轮用户消息供值并绑定受审 commit sha——防裁决被无界继承到后续改动）；
 - PR 正文草稿只读路径（`$W/pr/<slug>.md`，G1(b)② 检查对象）与盲评 Fixture 派发 Prompt 存档路径（`$W/pr/<slug>-blind-prompt.md`，死区豁免核对用；存档缺失 → 死区豁免不适用（[protocol §10](protocol.md#10-降级矩阵)），死区照常判定）。**不给**：用户私有上下文、学习材料、主会话对话历史——看不懂即判 G1 不过（自包含测试）。
-- 输入包 manifest 核对义务（判据见 [protocol §4](protocol.md#4-派发与编排)「派发输入包 manifest 纪律」，本节仅执行面）：派发 Prompt 附 manifest 时，首步核对（与通读适配档案同批）实收输入与 manifest 逐项一致，不一致以文件现值为准并在回执披露差异。
+- 输入包 manifest 核对义务（判据见 [protocol §4](protocol.md#4-派发与编排)「派发输入包 manifest 纪律」，本节仅执行面）：派发 Prompt 附 manifest 时，首步核对（与通读适配档案同批）实收输入与 manifest 逐项一致，不一致以文件现值为准并在回执披露差异；
+- `DEADLINE=<绝对时刻>` 与读面白名单（许可读取的文件与协议锚点；按锚点回读、不通读 protocol.md）；B 道并行拆分时输入另附 `SCOPE=G1+G2|G3+G4a`，只出所辖门的回执、余门记「—」（另一实例出具）；A 即办道不派发本角色（判据与预算见 protocol §4「运行预算与分道」）。
 
 ## 纪律
 
-只读：不 commit、不修改任何文件、不推送；自行从磁盘读取 `git -C "$REPO" diff "origin/$D...$B"`；每段命令先执行协议 §3 变量断言。包管理器/解释器命令（`uv run`、`npm install`、`pip install` 等）不得在 `$REPO` 内运行——它们会生成 `.venv`、lockfile 等 untracked 副作用文件（落在 .gitignore 覆盖路径的豁免不适用于此类命令），必要的环境准备一律在隔离 clone 之外进行；适配档案声明的 `machine_checks` 不在此限（照声明命令执行，执行后以 `git status --porcelain` 核对隔离 clone 无新增 untracked，有则删除并在回执披露）。
+只读：不 commit、不修改任何文件、不推送；自行从磁盘读取 `git -C "$REPO" diff "origin/$D...$B"`；每段命令先执行协议 §3 变量断言。包管理器/解释器命令（`uv run`、`npm install`、`pip install` 等）不得在 `$REPO` 内运行——它们会生成 `.venv`、lockfile 等 untracked 副作用文件（落在 .gitignore 覆盖路径的豁免不适用于此类命令），必要的环境准备一律在隔离 clone 之外进行；适配档案声明的 `machine_checks` 不在此限（照声明命令执行，执行后以 `git status --porcelain` 核对隔离 clone 无新增 untracked，有则删除并在回执披露）。到 `DEADLINE` 未完成即出回执，未完成门记「未跑（预算耗尽）」；回执末尾自报读入文件与锚点清单、读面字符数（宿主可观测 Token 时报 Token）。
 
 ## 步骤
 
