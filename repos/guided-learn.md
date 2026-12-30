@@ -15,7 +15,7 @@ branch_style: rsi/<slug>（ASCII kebab-case，≤39 字符，对齐 §3 slug 正
 commit_convention: "fix|feat|docs|refactor(<Topic>): 中文描述;"
 pr_convention: 正文按统一 PR 模板（节集以 protocol §11 按分级为准，含去重与关联）；base=main
 invariants: "教学铁律 1–10、六阶段单向演进与阶段验收标准（SKILL.md）；双代理对抗内省机制角色隔离；SSOT 指针索引完整性；frontmatter 触发契约；archify 四件套纪律（references/diagram-assets.md）"
-machine_checks: 无（以逐条人工勾验清单替代）
+machine_checks: python3 -I evals/scripts/lint_skill.py --repo .（仓库根执行，退出码 0 为过；脚本不查的项仍以逐条人工勾验清单核）
 legacy_exemption_keys: ["guided-learn RSI: 免确认提交"]  # 历史真实授权行（无占位符，整行精确匹配可命中；命中时按协议 §7 报告标注 legacy）
 degrade_extra: 无
 special_channels: 无
