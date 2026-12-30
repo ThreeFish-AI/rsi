@@ -32,6 +32,8 @@ RSI = 经人工评审闸门的**跨会话**规约迭代：改进落在上游注�
 
 单条目自 Steward 派发至 PR 创建墙钟 **≤10 min 硬上界**，会话批次 ≤3 条、≤20M Token；派发前先过 **G−1 值得做闸**（六维评分 ≥6 且严重度 ≥1，否则留 `captured` 待议）；低风险条目走 **A 即办道**（1 个 Steward + 主 Agent 机械门禁，0 盲评 0 Verifier 子代理），其余走 **B 标准道**；到点未完成的门禁记「未跑（预算耗尽）」、不自动重试。参数与评分表唯一定义处：[protocol §4「运行预算与分道」](references/protocol.md#4-派发与编排)。
 
+**外部编排器（Orca）宿主**：条目由编排器派给独立 worker 的，不派下方最小流程里的三个子代理，改用 1 个执行 worker 加 1 个只读评审 worker（限时 15 分钟，结论发 PR 留言）；阻断性缺陷立刻修，非阻断改进同仓攒 3 至 5 条合一个 PR、按根因分 commit；人工只在合并前裁决。唯一定义处：[protocol §4「外部编排器（Orca）宿主适配与分道口径」](references/protocol.md#4-派发与编排)，没有外部编排器的宿主照下文走。
+
 ## 最小流程
 
 捕获入账 → 当前任务先交付（用户点名或阻断性缺陷走 §4 快速通道除外）→ **G−1 值得做闸** → 分道（A 道：Steward + 主 Agent 机械门禁与速查，后续箭头省略；B 道照下）→ 派发 **Steward**（隔离 clone · G0 去重 · 复现 · 规约溯源 · 最小改动 · noreply 提交，[底稿](references/steward.md)）→ 派发 **Verifier**（只读核验 G1–G4a，[底稿](references/verifier.md)）→ RSI 改进报告**每批一次确认**（话术含 PR 后自动审阅授权）→ 推送分支建 PR → 派发 **Context-Reviewer**（八镜头上下文审阅 · 修复白名单内小修 · PR 页摘要回执，[底稿](references/context-reviewer.md)）→ 回报 PR 链接与摘要 → **人工决策合并**（箭头为叙述顺序，可并行环节见协议 [§4](references/protocol.md#4-派发与编排)「并行编排」；合并前机器审阅面＝门禁回执＋Context-Reviewer 回执，额外复审的定位见协议 [§8](references/protocol.md#8-context-reviewer-挂载)「合并前复审定位」）。
