@@ -16,7 +16,7 @@ branch_style: rsi/preening-substrate-<slug>（ASCII kebab-case，≤39 字符，
 commit_convention: "fix|feat|docs|refactor(<Topic>): 中文描述;"
 pr_convention: 正文按统一 PR 模板（节集以 protocol §11 按分级为准，含去重与关联）；base=master
 invariants: "重构铁律 1–10 与 SSOT 指针索引（SKILL.md）；name: preening-substrate 与 negentropy 预设调用契约零变更；六阶段单向演进与阶段验收总表；双代理对抗核验（SKILL.md §双代理对抗核验）；零运行时外部依赖"
-machine_checks: 无（以逐条人工勾验清单替代）
+machine_checks: bash tests/check_skills.sh（上游仓库根执行、不在 skill_path 下，退出码 0 为过；脚本不查的项仍以逐条人工勾验清单核）
 legacy_exemption_keys: ["preening-substrate RSI <版本号>: T1 免确认提交"]  # 式样记录，非功能键；启用须登记实际整行（协议 §7）
 degrade_extra: 无
 special_channels: 无
@@ -28,3 +28,4 @@ special_channels: 无
 - 捕获目录迁移：`.temp/preening-substrate-rsi/` → `.temp/rsi/preening-substrate/`；旧目录 captured 条目由用户择机迁移或随项目清理（PR 影响面注明）。
 - Phase 0–5 重构作业平面与 RSI 维护平面的双平面边界不变，作业中只捕获、不派发（用户点名或阻断性缺陷的快速通道例外见协议 §4）；Phase 5 清理 lab 临时目录时保护 `.temp/rsi/` 不被误删。
 - context-and-audit.md §0 敏感值脱敏红线对本仓 RSI 条目同样生效。
+- `tests/check_skills.sh` 在隔离 clone 与独立 worktree 里找不到同级的外部 Skill 检出，插件市场清单比对会自动 skip，退出码照样是 0。条件：改动 SKILL.md 的 `description`；做法：在上游仓库根另跑 `THREEFISH_SKILLS_CHECKOUT_ROOT=<外部 Skill 检出的父目录> bash scripts/gen-marketplace.sh --check`，不一致就去掉 `--check` 重新生成并同批提交；坑位：别仓的 `description` 没同步也会让这条比对变红，先看差异落在哪个 Skill 再动手。
