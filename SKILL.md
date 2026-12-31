@@ -18,10 +18,10 @@ RSI = 经人工评审闸门的**跨会话**规约迭代：改进落在上游注�
 | repo-key | 上游 | 适配档案 | adoption |
 | :--- | :--- | :--- | :--- |
 | preening-substrate | ThreeFish-AI/skills | [repos/preening-substrate.md](repos/preening-substrate.md) | live |
-| guided-learn | ThreeFish-AI/guided-learn | [repos/guided-learn.md](repos/guided-learn.md) | live |
-| vibe-video | ThreeFish-AI/vibe-video | [repos/vibe-video.md](repos/vibe-video.md) | live |
-| vibe-tts | ThreeFish-AI/vibe-tts | [repos/vibe-tts.md](repos/vibe-tts.md) | live |
-| vibe-stock | ThreeFish-AI/vibe-stock | [repos/vibe-stock.md](repos/vibe-stock.md) | live |
+| guided-learn | ThreeFish-AI/maxwell | [repos/guided-learn.md](repos/guided-learn.md) | live |
+| vibe-video | ThreeFish-AI/maxwell | [repos/vibe-video.md](repos/vibe-video.md) | live |
+| vibe-tts | ThreeFish-AI/maxwell | [repos/vibe-tts.md](repos/vibe-tts.md) | live |
+| vibe-stock | ThreeFish-AI/maxwell | [repos/vibe-stock.md](repos/vibe-stock.md) | live |
 | review-once | ThreeFish-AI/review-once | [repos/review-once.md](repos/review-once.md) | live |
 | agents.md | ThreeFish-AI/agents.md | [repos/agents.md](repos/agents.md) | live |
 | rsi（自举） | ThreeFish-AI/rsi | [repos/rsi.md](repos/rsi.md) | live |
