@@ -16,7 +16,7 @@ branch_style: "rsi/vibe-stock-<slug>（<key> 维度系附录B skill_path≠. 的
 commit_convention: "feat|fix|docs|refactor|chore(changelog): 中文描述;"
 pr_convention: "中文标题与正文；功能变更常规 PR、触碰红线不变量或裁决链语义一律 Draft；CHANGELOG 同批登记；base=main"
 invariants: "指针→skills/arsenal/vibe-stock/CONTRIBUTING.md：红线四条（不下单/敏感信息零落盘/RiskGuard 只降不升/门禁只收严-selftest 全绿）与『改一处规约须同步全部指针（判表/PIPELINE/README）』SSOT 纪律"
-machine_checks: "uv run --no-project scripts/adjudicate.py --selftest && uv run --no-project scripts/diagnose.py --selftest && uv run --no-project scripts/postmortem.py --selftest && uv run --no-project scripts/lens.py --selftest（skills/arsenal/vibe-stock 下执行）；python3 -B skills/influence/scripts/public_check.py --git . --base origin/main（maxwell 仓库根执行，推送前跑两遍，退出码不是 0 就不推）"
+machine_checks: "uv run --no-project scripts/adjudicate.py --selftest && uv run --no-project scripts/diagnose.py --selftest && uv run --no-project scripts/postmortem.py --selftest && uv run --no-project scripts/lens.py --selftest（skills/arsenal/vibe-stock 下执行）；MAXWELL_HOME=~/.orca/bots/attention python3 -B ~/.orca/bots/attention/skills/influence/scripts/public_check.py --git . --base origin/main（maxwell 仓库根执行，推送前跑两遍，退出码不是 0 就不推；别跑克隆里那份，词表不进仓库，它一跑就停。没有 Maxwell 家目录 ~/.orca/bots/attention 的不跑这条，开了 PR 看「公开扫描」那一格，是同一份脚本）"
 legacy_exemption_keys: []
 degrade_extra: 无
 special_channels: 无

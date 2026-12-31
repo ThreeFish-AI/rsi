@@ -16,7 +16,7 @@ branch_style: rsi/vibe-tts-NNN-<topic>（<key> 维度系附录B skill_path≠. �
 commit_convention: "{Header}(Topic): 中文摘要;（Header 取 feat|fix|docs|refactor|test|chore，Topic 为英文简称）"
 pr_convention: 标题中文 conventional、单条或攒批编号都入标题；描述含 G0–G4 核验回执表（统一协议 §5 格式）；触碰不变量逐项点名；base=main
 invariants: "vibe-tts 的 SKILL.md「授权铁律」「服务生命周期」「关键不变量」三节与 references/STYLES.md、VOICE-REFS.md（清单本体留仓内：风格预设只增不改、缓存摘要格式冻结并以黄金哈希钉死、index-tts 实跑须 --final-voice 具名授权、声音样本不入库、库模块 vibe_tts_ 前缀防撞名、服务只按端口起停绝不 pkill -f 等）；执法测试 tests/test_digest.py（黄金哈希；vibe-video 经委托继承同一份实现，不留镜像副本）、tests/test_module_names.py、tests/test_watchdog.py"
-machine_checks: "uv run --no-project --with pytest --with numpy --with mutagen --with soundfile --with fastapi --with httpx --with pydantic --with uvicorn python -m pytest tests -q（skills/arsenal/vibe-tts 下执行）；python3 -B skills/influence/scripts/public_check.py --git . --base origin/main（maxwell 仓库根执行，推送前跑两遍，退出码不是 0 就不推）"
+machine_checks: "uv run --no-project --with pytest --with numpy --with mutagen --with soundfile --with fastapi --with httpx --with pydantic --with uvicorn python -m pytest tests -q（skills/arsenal/vibe-tts 下执行）；MAXWELL_HOME=~/.orca/bots/attention python3 -B ~/.orca/bots/attention/skills/influence/scripts/public_check.py --git . --base origin/main（maxwell 仓库根执行，推送前跑两遍，退出码不是 0 就不推；别跑克隆里那份，词表不进仓库，它一跑就停。没有 Maxwell 家目录 ~/.orca/bots/attention 的不跑这条，开了 PR 看「公开扫描」那一格，是同一份脚本）"
 legacy_exemption_keys: []
 degrade_extra: 拷贝式安装时大声退出，绝不改无版本控制副本；是不是拷贝式按协议 §2 入账硬条件③ 判，不看 skill 目录有没有 .git（maxwell 的子目录本来就没有）；例外：Maxwell 家目录里那份（没有 .git、往上三级的目录里有 SOUL.md）不算拷贝式安装，改动同样走 maxwell 的 PR；出路=GitHub Issue 草稿或 clone maxwell 迁移条目
 special_channels: 无
